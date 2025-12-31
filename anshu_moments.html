@@ -205,6 +205,36 @@
             <a href="gallery.html" class="btn btn-secondary">Back to Gallery</a>
         </div>
     </div>
+    <audio id="bg-music" autoplay loop>
+        <source src="Raataan%20Lambiyan%20Shershaah%20320%20Kbps.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var audio = document.getElementById('bg-music');
+            audio.volume = 0.30;
+
+            // Try to autoplay
+            var playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(function (error) {
+                    console.log("Autoplay prevented. Waiting for user interaction.");
+                    // Add a one-time click listener to start audio
+                    document.body.addEventListener('click', function () {
+                        audio.play();
+                    }, { once: true });
+                });
+            }
+
+            // Stop audio when leaving the page
+            window.addEventListener('beforeunload', function () {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+        });
+    </script>
 </body>
 
 </html>
